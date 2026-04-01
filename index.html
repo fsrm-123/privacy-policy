@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>隐私政策 - 智简物联</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #0066cc;
+        }
+        h2 {
+            font-size: 18px;
+            margin-top: 20px;
+            border-left: 4px solid #0066cc;
+            padding-left: 12px;
+        }
+        .notice {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: 4px;
+        }
+        p, li {
+            font-size: 14px;
+            margin: 8px 0;
+        }
+        .date {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        footer {
+            margin-top: 30px;
+            font-size: 12px;
+            text-align: center;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <h1>隐私政策</h1>
+    <div class="date">更新日期：2026年4月1日</div>
+
+    <div class="notice">
+        <strong>⚠️ 重要说明</strong><br>
+        本应用是一款本地MQTT客户端工具，仅提供连接功能，<strong>不提供任何MQTT服务器服务</strong>。您需要自行配置或使用第三方MQTT服务器，服务器的数据安全、稳定性及相关责任由服务器提供方或您自行承担。
+    </div>
+
+    <p>欢迎使用“智简物联”应用（以下简称“本应用”）。我们非常重视您的隐私保护，本隐私政策旨在帮助您了解我们如何收集、使用和保护您的个人信息。</p>
+
+    <h2>一、本应用的性质</h2>
+    <p>本应用是一款纯本地的MQTT客户端工具，主要功能包括：</p>
+    <ul>
+        <li>连接您指定的MQTT服务器</li>
+        <li>发送和接收MQTT消息</li>
+        <li>接收华为推送通知</li>
+    </ul>
+    <p><strong>本应用不提供任何MQTT服务器服务，也不存储您的任何数据到云端。</strong>您所使用的MQTT服务器由您自行选择配置，服务器的安全性、稳定性及相关数据由服务器提供方或您自行负责。</p>
+
+    <h2>二、信息收集</h2>
+    <p>本应用收集以下信息（<strong>所有信息仅存储在您的手机本地</strong>）：</p>
+    <ul>
+        <li><strong>MQTT连接配置</strong>：包括服务器地址、端口、客户端ID、用户名、密码（仅用于连接您指定的MQTT服务器，不会上传）。</li>
+        <li><strong>快捷按钮配置</strong>：您自定义的按钮名称、主题、命令、颜色（仅存储在本地）。</li>
+        <li><strong>消息记录</strong>：MQTT接收的消息和您发送的命令记录（仅存储在本地）。</li>
+        <li><strong>推送通知记录</strong>：华为推送服务接收的通知（仅存储在本地）。</li>
+        <li><strong>华为推送Token</strong>：用于接收推送通知（仅用于推送服务）。</li>
+    </ul>
+
+    <h2>三、信息使用</h2>
+    <ul>
+        <li>所有配置和数据均仅存储在您的手机本地，我们<strong>不会将任何数据传输到外部服务器</strong>。</li>
+        <li>我们不会收集任何个人身份信息（如姓名、手机号、位置等）。</li>
+        <li>您的MQTT配置仅用于连接您指定的MQTT服务器，不会用于其他用途。</li>
+        <li>您配置的MQTT服务器由您自行选择，与服务器的通信内容由服务器提供方处理，本应用不对第三方服务器的行为负责。</li>
+    </ul>
+
+    <h2>四、信息存储</h2>
+    <ul>
+        <li>所有数据均使用鸿蒙系统提供的dataPreferences进行本地存储。</li>
+        <li>您可以随时在应用内清空消息记录和推送通知。</li>
+        <li>卸载应用后，所有本地数据将被清除。</li>
+    </ul>
+
+    <h2>五、权限说明</h2>
+    <ul>
+        <li><strong>网络权限</strong>：用于MQTT连接和华为推送服务。</li>
+        <li><strong>通知权限</strong>：用于显示推送通知。</li>
+    </ul>
+
+    <h2>六、第三方服务</h2>
+    <p>本应用使用华为推送服务（HMS Push Kit），该服务可能会收集设备信息用于推送功能，具体请参考<a href="https://consumer.huawei.com/cn/privacy/privacy-policy/" target="_blank">华为隐私政策</a>。</p>
+    <p>当您使用本应用连接第三方MQTT服务器时，该服务器的数据收集和使用行为由其提供方负责，请查阅相应服务器的隐私政策。</p>
+
+    <h2>七、您的权利</h2>
+    <p>您可以随时：</p>
+    <ul>
+        <li>清空消息记录</li>
+        <li>清空推送通知</li>
+        <li>修改或删除快捷按钮</li>
+        <li>修改MQTT配置</li>
+        <li>卸载应用删除所有数据</li>
+    </ul>
+
+    <h2>八、责任声明</h2>
+    <p>本应用仅作为工具提供MQTT连接功能，不提供任何服务器服务。您使用的MQTT服务器由您自行选择配置，请确保您有权连接和使用该服务器。因使用第三方服务器或自建服务器产生的任何问题，由服务器提供方或您自行承担，本应用开发者不承担任何责任。</p>
+
+    <h2>九、联系我们</h2>
+    <p>如有任何问题，请联系：<a href="mailto:2766914529@qq.com">2766914529@qq.com</a></p>
+
+    <hr>
+    <footer>© 2026 智简物联 | 本隐私政策可能会不定期更新，请定期查看。</footer>
+</body>
+</html>
