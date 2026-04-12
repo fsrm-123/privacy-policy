@@ -25,9 +25,21 @@
             border-left: 4px solid #0066cc;
             padding-left: 12px;
         }
+        h3 {
+            font-size: 16px;
+            margin-top: 16px;
+            color: #444;
+        }
         .notice {
             background-color: #fff3cd;
             border-left: 4px solid #ffc107;
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: 4px;
+        }
+        .important {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
             padding: 12px 16px;
             margin: 16px 0;
             border-radius: 4px;
@@ -51,89 +63,172 @@
             text-align: center;
             color: #888;
         }
+        .link {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        .link:hover {
+            text-decoration: underline;
+        }
+        .permission-item {
+            margin: 12px 0;
+            padding-left: 16px;
+            border-left: 2px solid #ddd;
+        }
     </style>
 </head>
 <body>
     <h1>隐私政策</h1>
-    <div class="date">更新日期：2026年4月4日</div>
+    <div class="date">更新日期：2026年4月12日</div>
 
     <div class="notice">
-        <strong>⚠️ 重要说明</strong><br>
-        本应用是一款本地MQTT客户端工具，仅提供连接功能，<strong>不提供任何MQTT服务器服务</strong>。您需要自行配置或使用第三方MQTT服务器，服务器的数据安全、稳定性及相关责任由服务器提供方或您自行承担。
+        <strong>📢 重要说明</strong><br>
+        本应用是一款本地MQTT/BLE客户端工具，<strong>不提供任何MQTT服务器或BLE后端服务</strong>。您需要自行配置MQTT服务器或连接BLE设备，服务器的数据安全、稳定性及相关责任由服务器提供方或您自行承担。
     </div>
 
     <p>欢迎使用“智简物联”应用（以下简称“本应用”）。我们非常重视您的隐私保护，本隐私政策旨在帮助您了解我们如何收集、使用和保护您的个人信息。</p>
 
     <h2>一、本应用的性质</h2>
-    <p>本应用是一款纯本地的MQTT客户端工具，主要功能包括：</p>
+    <p>本应用是一款纯本地的MQTT/BLE双协议客户端工具，主要功能包括：</p>
     <ul>
-        <li>连接您指定的MQTT服务器</li>
-        <li>发送和接收MQTT消息</li>
+        <li>连接您指定的MQTT服务器，发送和接收MQTT消息</li>
+        <li>扫描、连接BLE蓝牙设备，发送BLE指令</li>
+        <li>自定义快捷按钮，实现一键控制</li>
         <li>接收华为推送通知</li>
     </ul>
-    <p><strong>本应用不提供任何MQTT服务器服务，也不存储您的任何数据到云端。</strong>您所使用的MQTT服务器由您自行选择配置，服务器的安全性、稳定性及相关数据由服务器提供方或您自行负责。</p>
+    <p><strong>本应用不提供任何MQTT服务器或BLE后端服务，也不存储您的任何数据到云端。</strong>您所使用的MQTT服务器和BLE设备由您自行选择配置，相关安全性、稳定性由您或设备/服务提供方负责。</p>
 
     <h2>二、信息收集</h2>
     <p>本应用收集以下信息（<strong>所有信息仅存储在您的手机本地</strong>）：</p>
     <ul>
         <li><strong>MQTT连接配置</strong>：包括服务器地址、端口、客户端ID、用户名、密码（仅用于连接您指定的MQTT服务器，不会上传）。</li>
-        <li><strong>快捷按钮配置</strong>：您自定义的按钮名称、主题、命令、颜色（仅存储在本地）。</li>
-        <li><strong>消息记录</strong>：MQTT接收的消息和您发送的命令记录（仅存储在本地）。</li>
+        <li><strong>快捷按钮配置</strong>：您自定义的按钮名称、主题、命令、颜色、触发模式等（仅存储在本地）。</li>
+        <li><strong>消息记录</strong>：MQTT/BLE接收的消息和您发送的命令记录（仅存储在本地）。</li>
         <li><strong>华为推送Token</strong>：设备唯一标识符，用于接收华为推送服务下发的通知消息。</li>
+        <li><strong>蓝牙设备信息</strong>：当您使用BLE蓝牙功能时，本应用会扫描并连接您指定的蓝牙设备，获取设备名称、MAC地址等信息（仅存储在本地，不对外传输）。</li>
     </ul>
 
-    <h2>三、关于华为推送Token的特别说明</h2>
+    <h2>三、权限说明</h2>
+    <p>本应用需要以下鸿蒙系统权限：</p>
+
+    <div class="permission-item">
+        <strong>1. 网络权限（ohos.permission.INTERNET）</strong><br>
+        - 用途：用于MQTT连接和华为推送服务<br>
+        - 影响：拒绝将无法使用MQTT连接功能
+    </div>
+
+    <div class="permission-item">
+        <strong>2. 通知权限（ohos.permission.NOTIFICATION_CONTROLLER）</strong><br>
+        - 用途：用于在系统通知栏显示推送通知<br>
+        - 影响：拒绝将无法接收推送通知
+    </div>
+
+    <div class="permission-item">
+        <strong>3. 蓝牙权限（ohos.permission.USE_BLUETOOTH）</strong><br>
+        - 用途：用于扫描和连接低功耗蓝牙（BLE）设备<br>
+        - 影响：拒绝将无法使用BLE蓝牙功能，但不影响MQTT功能正常使用
+    </div>
+
+    <div class="permission-item">
+        <strong>4. 蓝牙扫描权限（ohos.permission.DISCOVER_BLUETOOTH）</strong><br>
+        - 用途：用于发现周围的BLE蓝牙设备<br>
+        - 影响：拒绝将无法扫描蓝牙设备，但不影响MQTT功能正常使用
+    </div>
+
+    <div class="permission-item">
+        <strong>5. 位置权限（ohos.permission.LOCATION）</strong><br>
+        - 用途：鸿蒙系统要求扫描蓝牙设备时必须同时获得位置权限<br>
+        - 说明：本应用仅用此权限满足系统蓝牙扫描要求，不会收集您的地理位置信息<br>
+        - 影响：拒绝将无法扫描蓝牙设备，但不影响MQTT功能正常使用
+    </div>
+
+    <div class="important">
+        <strong>✅ 重要说明</strong><br>
+        - 以上所有权限仅在您主动使用对应功能时才会请求<br>
+        - BLE蓝牙相关权限（蓝牙、扫描、位置）仅影响蓝牙功能，拒绝后MQTT消息收发、快捷按钮控制等核心功能完全不受影响<br>
+        - 您可以随时在系统设置中管理所有权限
+    </div>
+
+    <h2>四、关于华为推送Token的特别说明</h2>
     <p>本应用展示的设备Token（以下简称“Token”）由华为推送服务生成，是您设备接收推送通知的唯一凭证。该Token仅用于本应用后续可能拓展的通知推送功能。</p>
     <p>如您未来需要使用通知推送功能，可能需要：</p>
     <ul>
         <li>手动将本应用显示的Token配置到您指定的第三方服务器或自建服务器中</li>
         <li>或将Token提供给通知发送方，以便其向您的设备推送消息</li>
     </ul>
-    <p>您可随时通过本应用的“配置”页面查看当前Token。如需取消已配置的Token授权或停止接收推送通知，您只需点击“刷新Token”按钮即可生成新的Token，此前配置的旧Token将立即失效，任何使用旧Token发送的推送请求将无法送达您的设备。</p>
+    <p>您可随时通过本应用的“MQTT配置”页面查看当前Token。如需取消已配置的Token授权或停止接收推送通知，您只需点击“刷新Token”按钮即可生成新的Token，此前配置的旧Token将立即失效，任何使用旧Token发送的推送请求将无法送达您的设备。</p>
     <p>本应用不会主动收集、上传或使用您的Token，Token的配置与使用完全由您自行决定并承担相应责任。</p>
 
-    <h2>四、信息使用</h2>
+    <h2>五、信息使用</h2>
     <ul>
         <li>所有配置和数据均仅存储在您的手机本地，我们<strong>不会将任何数据传输到外部服务器</strong>。</li>
         <li>我们不会收集任何个人身份信息（如姓名、手机号、位置等）。</li>
         <li>您的MQTT配置仅用于连接您指定的MQTT服务器，不会用于其他用途。</li>
-        <li>您配置的MQTT服务器由您自行选择，与服务器的通信内容由服务器提供方处理，本应用不对第三方服务器的行为负责。</li>
+        <li>BLE蓝牙扫描仅在您主动进入相关页面时进行，不会在后台持续扫描。</li>
+        <li>您配置的MQTT服务器和BLE设备由您自行选择，本应用不对第三方设备/服务的行为负责。</li>
     </ul>
 
-    <h2>五、信息存储</h2>
+    <h2>六、信息存储</h2>
     <ul>
         <li>所有数据均使用鸿蒙系统提供的dataPreferences进行本地存储。</li>
         <li>您可以随时在应用内清空消息记录。</li>
         <li>推送通知由华为系统管理，本应用不保存推送通知记录。</li>
+        <li>蓝牙连接信息仅用于设备通信，不保存连接历史记录。</li>
         <li>卸载应用后，所有本地数据将被清除。</li>
     </ul>
 
-    <h2>六、权限说明</h2>
+    <h2>七、第三方服务</h2>
+    <p>本应用使用以下第三方服务：</p>
     <ul>
-        <li><strong>网络权限</strong>：用于MQTT连接和华为推送服务。</li>
-        <li><strong>通知权限</strong>：用于在系统通知栏显示推送通知。</li>
+        <li><strong>华为推送服务（HMS Push Kit）</strong>：该服务可能会收集设备信息用于推送功能，推送通知由华为系统直接展示在通知栏，本应用不保存、不处理通知内容。具体请参考<a class="link" href="https://consumer.huawei.com/cn/privacy/privacy-policy/" target="_blank">华为隐私政策</a>。</li>
+        <li><strong>第三方MQTT服务器</strong>：当您使用本应用连接第三方MQTT服务器时，该服务器的数据收集和使用行为由其提供方负责，请查阅相应服务器的隐私政策。</li>
+        <li><strong>BLE蓝牙设备</strong>：当您使用本应用连接BLE蓝牙设备时，设备的数据处理行为由设备制造商负责，请查阅相应设备的隐私政策。</li>
     </ul>
 
-    <h2>七、第三方服务</h2>
-    <p>本应用使用华为推送服务（HMS Push Kit），该服务可能会收集设备信息用于推送功能，推送通知由华为系统直接展示在通知栏，本应用不保存、不处理通知内容。具体请参考<a href="https://consumer.huawei.com/cn/privacy/privacy-policy/" target="_blank">华为隐私政策</a>。</p>
-    <p>当您使用本应用连接第三方MQTT服务器时，该服务器的数据收集和使用行为由其提供方负责，请查阅相应服务器的隐私政策。</p>
+    <h2>八、安全备案信息</h2>
+    <p>本应用已完成国家相关安全备案，信息如下：</p>
 
-    <h2>八、您的权利</h2>
+    <h3>【APP备案】</h3>
+    <p>根据《工业和信息化部关于开展移动互联网应用程序备案工作的通知》，本应用已完成APP备案登记。</p>
+    <ul>
+        <li>备案编号：<strong>滇ICP备2026005809号</strong></li>
+        <li>备案主体：张建伟</li>
+        <li>审核通过日期：2026年4月9日</li>
+        <li>备案查询：<a class="link" href="https://beian.miit.gov.cn" target="_blank">https://beian.miit.gov.cn</a></li>
+    </ul>
+
+    <h3>【公安备案】</h3>
+    <p>根据《计算机信息网络国际联网安全保护管理办法》，本应用已完成全国互联网安全管理服务平台登记注册。</p>
+    <ul>
+        <li>备案状态：<strong>有效</strong></li>
+        <li>注册完成时间：<strong>2026年4月10日 15:10:06</strong></li>
+        <li>备案查询：<a class="link" href="http://www.beian.gov.cn" target="_blank">http://www.beian.gov.cn</a></li>
+    </ul>
+
+    <p>用户可通过上述官方网站查询本应用备案信息。本应用严格遵循国家相关法律法规，保护用户信息安全。</p>
+
+    <h2>九、您的权利</h2>
     <p>您可以随时：</p>
     <ul>
         <li>清空消息记录</li>
         <li>修改或删除快捷按钮</li>
         <li>修改MQTT配置</li>
         <li>刷新Token以撤销旧Token授权</li>
-        <li>通过系统设置管理通知权限</li>
+        <li>通过系统设置管理通知、蓝牙、位置等权限</li>
         <li>卸载应用删除所有本地数据</li>
     </ul>
 
-    <h2>九、责任声明</h2>
-    <p>本应用仅作为工具提供MQTT连接和推送Token展示功能，不提供任何后端服务。您使用的MQTT服务器由您自行选择配置，Token的配置与使用由您自行决定。因使用第三方服务器或自建服务器产生的任何问题，由服务器提供方或您自行承担，本应用开发者不承担任何责任。</p>
+    <h2>十、责任声明</h2>
+    <p>本应用仅作为工具提供MQTT连接、BLE蓝牙控制和推送Token展示功能，不提供任何后端服务。您使用的MQTT服务器和BLE设备由您自行选择配置，Token的配置与使用由您自行决定。因使用第三方服务器、自建服务器或BLE设备产生的任何问题，由服务器/设备提供方或您自行承担，本应用开发者不承担任何责任。</p>
 
-    <h2>十、联系我们</h2>
-    <p>如有任何问题，请联系：<a href="mailto:2766914529@qq.com">2766914529@qq.com</a></p>
+    <h2>十一、未成年人保护</h2>
+    <p>本应用不针对未成年人设计，如未成年人使用，应在监护人指导下进行。我们不会主动收集未成年人的个人信息。</p>
+
+    <h2>十二、隐私政策更新</h2>
+    <p>本隐私政策可能会不定期更新，请定期查看。更新后的政策将在本页面发布，恕不另行通知。</p>
+
+    <h2>十三、联系我们</h2>
+    <p>如有任何问题，请联系：<a class="link" href="mailto:2766914529@qq.com">2766914529@qq.com</a></p>
 
     <hr>
     <footer>© 2026 智简物联 | 本隐私政策可能会不定期更新，请定期查看。</footer>
